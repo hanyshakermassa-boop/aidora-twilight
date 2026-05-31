@@ -47,7 +47,10 @@
             "multilanguage": true,
             "format": "text",
             "required": false,
-            "value": "نساعدك تختار الصح",
+            "value": {
+                "ar": "نساعدك تختار الصح",
+                "en": "We help you choose right"
+            },
             "minLength": 0,
             "maxLength": 100
         },
@@ -59,7 +62,10 @@
             "multilanguage": true,
             "format": "textarea",
             "required": false,
-            "value": "أجهزة كهربائية وأثاث منزلي بخبرة تتجاوز 15 عامًا في خميس مشيط",
+            "value": {
+                "ar": "أجهزة كهربائية وأثاث منزلي بخبرة تتجاوز 15 عامًا في خميس مشيط",
+                "en": "Home appliances & furniture, 15+ years of expertise in Khamis Mushait"
+            },
             "minLength": 0,
             "maxLength": 255
         },
@@ -271,7 +277,10 @@
                     "multilanguage": true,
                     "format": "text",
                     "required": false,
-                    "value": "لماذا إيدورا؟"
+                    "value": {
+                        "ar": "لماذا إيدورا؟",
+                        "en": "Why Aidora?"
+                    }
                 },
                 {
                     "id": "cards",
@@ -336,7 +345,10 @@
                     "multilanguage": true,
                     "format": "text",
                     "required": false,
-                    "value": "نقف معك بعد الشراء"
+                    "value": {
+                        "ar": "نقف معك بعد الشراء",
+                        "en": "We stand by you after the purchase"
+                    }
                 },
                 {
                     "type": "string",
@@ -346,7 +358,10 @@
                     "multilanguage": true,
                     "format": "textarea",
                     "required": false,
-                    "value": "ضمان، صيانة، وتركيب — كلها بخطوة واحدة",
+                    "value": {
+                        "ar": "ضمان، صيانة، وتركيب — كلها بخطوة واحدة",
+                        "en": "Warranty, maintenance & installation — all in one step"
+                    },
                     "minLength": 0,
                     "maxLength": 255
                 },
@@ -358,7 +373,10 @@
                     "multilanguage": true,
                     "format": "text",
                     "required": false,
-                    "value": "تواصل معنا"
+                    "value": {
+                        "ar": "تواصل معنا",
+                        "en": "Contact us"
+                    }
                 }
             ]
         }
