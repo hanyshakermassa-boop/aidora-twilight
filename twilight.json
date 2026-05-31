@@ -25,7 +25,8 @@
             "type": "static",
             "id": "aidora-section-general",
             "format": "title",
-            "label": "إعدادات إيدورا العامة"
+            "value": "<div class='rounded-lg' style='background-color:#0D2137;display:flex;justify-content:center;align-items:center;padding:15px;margin-bottom:20px !important;'><h6 style='color:#ffffff;font-size:15px;font-weight:bold;'>إعدادات إيدورا العامة</h6></div>",
+            "variant": "h6"
         },
         {
             "type": "string",
@@ -66,7 +67,8 @@
             "type": "static",
             "id": "aidora-section-layout",
             "format": "title",
-            "label": "المظهر والتنسيق"
+            "value": "<div class='rounded-lg' style='background-color:#0D2137;display:flex;justify-content:center;align-items:center;padding:15px;margin-bottom:20px !important;'><h6 style='color:#ffffff;font-size:15px;font-weight:bold;'>المظهر والتنسيق</h6></div>",
+            "variant": "h6"
         },
         {
             "type": "boolean",
@@ -105,7 +107,8 @@
             "type": "static",
             "id": "aidora-section-features",
             "format": "title",
-            "label": "الأقسام والميزات"
+            "value": "<div class='rounded-lg' style='background-color:#0D2137;display:flex;justify-content:center;align-items:center;padding:15px;margin-bottom:20px !important;'><h6 style='color:#ffffff;font-size:15px;font-weight:bold;'>الأقسام والميزات</h6></div>",
+            "variant": "h6"
         },
         {
             "type": "boolean",
