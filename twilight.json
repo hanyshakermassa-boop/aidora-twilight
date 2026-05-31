@@ -1,257 +1,363 @@
 {
-  "version": "1.0.0",
-  "theme_name": "Aidora",
-  "repo_url": "https://github.com/AidoraStore/aidora-theme",
-  "support_url": "https://wa.me/966500000000",
-
-  "settings": [
-    {
-      "id": "primary_color",
-      "type": "string",
-      "format": "color",
-      "label": "اللون الأساسي",
-      "value": "#0D2137"
+    "name": {
+        "ar": "إيدورا",
+        "en": "Aidora"
     },
-    {
-      "id": "secondary_color",
-      "type": "string",
-      "format": "color",
-      "label": "اللون الثانوي (التركواز)",
-      "value": "#00B4D8"
-    },
-    {
-      "id": "whatsapp_number",
-      "type": "string",
-      "format": "text",
-      "label": "رقم الواتساب للاستشارة",
-      "value": "966500000000"
-    },
-    {
-      "id": "header_is_sticky",
-      "type": "boolean",
-      "format": "switch",
-      "label": "تثبيت الهيدر عند التمرير",
-      "selected": true
-    },
-    {
-      "id": "topnav_is_dark",
-      "type": "boolean",
-      "format": "switch",
-      "label": "الشريط العلوي داكن",
-      "selected": true
-    },
-    {
-      "id": "footer_is_dark",
-      "type": "boolean",
-      "format": "switch",
-      "label": "الفوتر داكن",
-      "selected": true
-    },
-    {
-      "id": "show_loyalty_section",
-      "type": "boolean",
-      "format": "switch",
-      "label": "إظهار قسم الولاء في الهوم",
-      "selected": true
-    },
-    {
-      "id": "show_whatsapp_float",
-      "type": "boolean",
-      "format": "switch",
-      "label": "زر الواتساب العائم",
-      "selected": true
-    },
-    {
-      "id": "hero_title",
-      "type": "string",
-      "format": "text",
-      "label": "عنوان البانر الرئيسي",
-      "value": "نساعدك تختار الصح"
-    },
-    {
-      "id": "hero_subtitle",
-      "type": "string",
-      "format": "text",
-      "label": "وصف البانر الرئيسي",
-      "value": "أجهزة كهربائية وأثاث منزلي بخبرة تتجاوز 15 عامًا في خميس مشيط"
-    },
-    {
-      "id": "show_after_sale_banner",
-      "type": "boolean",
-      "format": "switch",
-      "label": "إظهار بانر ما بعد البيع",
-      "selected": true
-    },
-    {
-      "id": "placeholder",
-      "type": "string",
-      "format": "hidden",
-      "value": "images/placeholder.png"
-    },
-    {
-      "id": "enable_add_product_toast",
-      "type": "boolean",
-      "format": "switch",
-      "label": "إشعار الإضافة للسلة",
-      "selected": true
-    },
-    {
-      "id": "sticky_add_to_cart",
-      "type": "boolean",
-      "format": "switch",
-      "label": "زر الشراء الثابت في صفحة المنتج",
-      "selected": true
-    },
-    {
-      "id": "imageZoom",
-      "type": "boolean",
-      "format": "switch",
-      "label": "تكبير صورة المنتج عند التحويم",
-      "selected": true
-    },
-    {
-      "id": "enable_more_menu",
-      "type": "boolean",
-      "format": "switch",
-      "label": "قائمة المزيد",
-      "selected": false
-    }
-  ],
-
-  "features": [
-    "component-featured-products",
-    "component-latest-products",
-    "component-categories",
-    "component-brands",
-    "component-testimonials",
-    "component-fixed-banner",
-    "component-loyalty",
-    "filters",
-    "fonts"
-  ],
-
-  "components": [
-    {
-      "name": "hero-slider",
-      "title": "البانر الرئيسي (سلايدر)",
-      "icon": "sicon-image-carousel",
-      "path": "home.hero-slider",
-      "fields": [
+    "repository": "https://github.com/hanyshakermassa-boop/aidora-theme",
+    "author_email": "support@aidora.sa",
+    "support_url": "https://wa.me/966500000000",
+    "description": "ثيم إيدورا المخصص — أجهزة كهربائية وأثاث منزلي، خميس مشيط. هوية كحلي وتركواز مع تكامل واتساب وبرنامج ولاء.",
+    "features": [
+        "fonts",
+        "color",
+        "breadcrumb",
+        "unite-cards-height",
+        "mega-menu",
+        "menu-images",
+        "component-featured-products",
+        "component-fixed-banner",
+        "component-products-slider",
+        "component-testimonials",
+        "filters"
+    ],
+    "settings": [
         {
-          "id": "slides",
-          "type": "collection",
-          "format": "collection",
-          "label": "الشرائح",
-          "required": true,
-          "minLength": 1,
-          "maxLength": 5,
-          "fields": [
-            {
-              "id": "image",
-              "type": "string",
-              "format": "image",
-              "label": "الصورة"
-            },
-            {
-              "id": "title",
-              "type": "string",
-              "format": "text",
-              "label": "العنوان"
-            },
-            {
-              "id": "subtitle",
-              "type": "string",
-              "format": "text",
-              "label": "الوصف"
-            },
-            {
-              "id": "btn_label",
-              "type": "string",
-              "format": "text",
-              "label": "نص الزر"
-            },
-            {
-              "id": "btn_url",
-              "type": "string",
-              "format": "text",
-              "label": "رابط الزر"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "why-aidora",
-      "title": "لماذا إيدورا؟",
-      "icon": "sicon-info-circle",
-      "path": "home.why-aidora",
-      "fields": [
-        {
-          "id": "section_title",
-          "type": "string",
-          "format": "text",
-          "label": "عنوان القسم",
-          "value": "لماذا إيدورا؟"
+            "type": "static",
+            "id": "aidora-section-general",
+            "format": "title",
+            "label": "إعدادات إيدورا العامة"
         },
         {
-          "id": "cards",
-          "type": "collection",
-          "format": "collection",
-          "label": "البطاقات",
-          "required": true,
-          "minLength": 3,
-          "maxLength": 6,
-          "fields": [
-            {
-              "id": "icon",
-              "type": "string",
-              "format": "text",
-              "label": "الأيقونة (sicon-...)"
-            },
-            {
-              "id": "title",
-              "type": "string",
-              "format": "text",
-              "label": "العنوان"
-            },
-            {
-              "id": "desc",
-              "type": "string",
-              "format": "textarea",
-              "label": "الوصف"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "after-sale-strip",
-      "title": "شريط ما بعد البيع",
-      "icon": "sicon-star",
-      "path": "home.after-sale-strip",
-      "fields": [
-        {
-          "id": "title",
-          "type": "string",
-          "format": "text",
-          "label": "العنوان",
-          "value": "نقف معك بعد الشراء"
+            "type": "string",
+            "icon": "sicon-whatsapp",
+            "id": "whatsapp_number",
+            "label": "رقم الواتساب للاستشارة",
+            "description": "بصيغة دولية بدون + أو أصفار، مثال: 966500000000",
+            "format": "text",
+            "required": true,
+            "value": "966500000000",
+            "placeholder": "966500000000"
         },
         {
-          "id": "desc",
-          "type": "string",
-          "format": "textarea",
-          "label": "الوصف",
-          "value": "ضمان، صيانة، وتركيب — كلها بخطوة واحدة"
+            "type": "string",
+            "icon": "sicon-format-text-alt",
+            "id": "hero_title",
+            "label": "عنوان البانر الرئيسي",
+            "multilanguage": true,
+            "format": "text",
+            "required": false,
+            "value": "نساعدك تختار الصح",
+            "minLength": 0,
+            "maxLength": 100
         },
         {
-          "id": "btn_label",
-          "type": "string",
-          "format": "text",
-          "label": "نص الزر",
-          "value": "تواصل معنا"
+            "type": "string",
+            "icon": "sicon-typography",
+            "id": "hero_subtitle",
+            "label": "وصف البانر الرئيسي",
+            "multilanguage": true,
+            "format": "textarea",
+            "required": false,
+            "value": "أجهزة كهربائية وأثاث منزلي بخبرة تتجاوز 15 عامًا في خميس مشيط",
+            "minLength": 0,
+            "maxLength": 255
+        },
+        {
+            "type": "static",
+            "id": "aidora-section-layout",
+            "format": "title",
+            "label": "المظهر والتنسيق"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "header_is_sticky",
+            "label": "تثبيت الهيدر عند التمرير",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "topnav_is_dark",
+            "label": "الشريط العلوي داكن",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "footer_is_dark",
+            "label": "الفوتر داكن",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "static",
+            "id": "aidora-section-features",
+            "format": "title",
+            "label": "الأقسام والميزات"
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "show_loyalty_section",
+            "label": "إظهار قسم الولاء في الصفحة الرئيسية",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "show_after_sale_banner",
+            "label": "إظهار بانر ما بعد البيع",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "show_whatsapp_float",
+            "label": "زر الواتساب العائم",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "sticky_add_to_cart",
+            "label": "زر الشراء الثابت في صفحة المنتج",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "imageZoom",
+            "label": "تكبير صورة المنتج عند التحويم",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "type": "boolean",
+            "icon": "sicon-toggle-off",
+            "id": "enable_add_product_toast",
+            "label": "إشعار الإضافة للسلة",
+            "description": null,
+            "format": "switch",
+            "required": false,
+            "value": true,
+            "selected": true
         }
-      ]
-    }
-  ]
+    ],
+    "components": [
+        {
+            "key": "7e1c4a1f-5090-4327-aa95-5e1e255193a8",
+            "title": {
+                "ar": "البانر الرئيسي (سلايدر)",
+                "en": "Hero Slider"
+            },
+            "icon": "sicon-image-carousel",
+            "path": "home.hero-slider",
+            "fields": [
+                {
+                    "id": "slides",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": true,
+                    "minLength": 1,
+                    "maxLength": 5,
+                    "label": null,
+                    "item_label": "شريحة",
+                    "fields": [
+                        {
+                            "type": "string",
+                            "icon": "sicon-image",
+                            "id": "slides.image",
+                            "label": "صورة الخلفية",
+                            "format": "image",
+                            "required": false,
+                            "value": null,
+                            "description": "المقاس المناسب 1600×600 بكسل"
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "id": "slides.title",
+                            "label": "العنوان",
+                            "multilanguage": true,
+                            "format": "text",
+                            "required": false,
+                            "value": null,
+                            "minLength": 0,
+                            "maxLength": 100
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-typography",
+                            "id": "slides.subtitle",
+                            "label": "الوصف",
+                            "multilanguage": true,
+                            "format": "textarea",
+                            "required": false,
+                            "value": null,
+                            "minLength": 0,
+                            "maxLength": 255
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-link",
+                            "id": "slides.btn_label",
+                            "label": "نص الزر",
+                            "multilanguage": true,
+                            "format": "text",
+                            "required": false,
+                            "value": null
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-link",
+                            "id": "slides.btn_url",
+                            "label": "رابط الزر",
+                            "format": "text",
+                            "required": false,
+                            "value": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "d112a1ce-4d2f-47e7-9cda-90248ef24721",
+            "title": {
+                "ar": "لماذا إيدورا؟",
+                "en": "Why Aidora"
+            },
+            "icon": "sicon-info-circle",
+            "path": "home.why-aidora",
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "section_title",
+                    "label": "عنوان القسم",
+                    "multilanguage": true,
+                    "format": "text",
+                    "required": false,
+                    "value": "لماذا إيدورا؟"
+                },
+                {
+                    "id": "cards",
+                    "type": "collection",
+                    "format": "collection",
+                    "required": false,
+                    "minLength": 3,
+                    "maxLength": 6,
+                    "label": null,
+                    "item_label": "بطاقة",
+                    "fields": [
+                        {
+                            "type": "string",
+                            "icon": "sicon-star",
+                            "id": "cards.icon",
+                            "label": "الأيقونة (sicon-...)",
+                            "format": "text",
+                            "required": false,
+                            "value": "sicon-award",
+                            "placeholder": "sicon-award"
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-format-text-alt",
+                            "id": "cards.title",
+                            "label": "العنوان",
+                            "multilanguage": true,
+                            "format": "text",
+                            "required": false,
+                            "value": null
+                        },
+                        {
+                            "type": "string",
+                            "icon": "sicon-typography",
+                            "id": "cards.desc",
+                            "label": "الوصف",
+                            "multilanguage": true,
+                            "format": "textarea",
+                            "required": false,
+                            "value": null,
+                            "minLength": 0,
+                            "maxLength": 255
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "2bf131c0-5449-4bfe-838e-ad55d456d740",
+            "title": {
+                "ar": "شريط ما بعد البيع",
+                "en": "After-Sale Strip"
+            },
+            "icon": "sicon-shield-check",
+            "path": "home.after-sale-strip",
+            "fields": [
+                {
+                    "type": "string",
+                    "icon": "sicon-format-text-alt",
+                    "id": "title",
+                    "label": "العنوان",
+                    "multilanguage": true,
+                    "format": "text",
+                    "required": false,
+                    "value": "نقف معك بعد الشراء"
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-typography",
+                    "id": "desc",
+                    "label": "الوصف",
+                    "multilanguage": true,
+                    "format": "textarea",
+                    "required": false,
+                    "value": "ضمان، صيانة، وتركيب — كلها بخطوة واحدة",
+                    "minLength": 0,
+                    "maxLength": 255
+                },
+                {
+                    "type": "string",
+                    "icon": "sicon-link",
+                    "id": "btn_label",
+                    "label": "نص الزر",
+                    "multilanguage": true,
+                    "format": "text",
+                    "required": false,
+                    "value": "تواصل معنا"
+                }
+            ]
+        }
+    ]
 }
