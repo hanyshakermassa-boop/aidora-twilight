@@ -1,0 +1,67 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;">
+  <h1 style="margin-bottom:2rem;">سلة التسوق</h1>
+
+  <div class="cart-page">
+    <salla-cart>
+      <div class="cart-grid">
+
+        {# ── Cart Items ── #}
+        <div>
+          <salla-cart-items></salla-cart-items>
+        </div>
+
+        {# ── Summary Box ── #}
+        <div class="cart-summary-box">
+          <h3>ملخص الطلب</h3>
+
+          <div class="summary-row">
+            <span>المجموع الفرعي</span>
+            <salla-price cart-subtotal></salla-price>
+          </div>
+
+          <div class="summary-row">
+            <span>الشحن</span>
+            <span style="font-size:0.825rem;color:var(--color-muted);">يُحسب عند الدفع</span>
+          </div>
+
+          {% if store.settings.cart.apply_coupon_enabled %}
+            <div style="margin:1rem 0;">
+              <salla-coupon></salla-coupon>
+            </div>
+          {% endif %}
+
+          <div class="summary-row total">
+            <span>الإجمالي</span>
+            <salla-price cart-total></salla-price>
+          </div>
+
+          <salla-cart-summary style="display:block;margin-top:1.25rem;">
+            <a href="{{ store.url }}/checkout" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;padding:1rem;">
+              <i class="sicon-credit-card"></i>
+              إتمام الشراء
+            </a>
+          </salla-cart-summary>
+
+          <p style="text-align:center;font-size:0.78rem;color:var(--color-muted);margin-top:1rem;">
+            <i class="sicon-lock" style="color:var(--color-secondary);"></i>
+            دفع آمن ومشفر
+          </p>
+
+          {# Payment icons #}
+          <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">
+            <img src="{{ 'images/mada.svg'|cdn }}" alt="مدى" style="height:20px;" onerror="this.style.display='none'">
+            <img src="{{ 'images/visa.svg'|cdn }}" alt="Visa" style="height:20px;" onerror="this.style.display='none'">
+            <img src="{{ 'images/mastercard.svg'|cdn }}" alt="Mastercard" style="height:20px;" onerror="this.style.display='none'">
+            <img src="{{ 'images/apple-pay.svg'|cdn }}" alt="Apple Pay" style="height:20px;" onerror="this.style.display='none'">
+            <img src="{{ 'images/tabby.svg'|cdn }}" alt="Tabby" style="height:20px;" onerror="this.style.display='none'">
+          </div>
+        </div>
+
+      </div>
+    </salla-cart>
+  </div>
+</div>
+{% endblock %}

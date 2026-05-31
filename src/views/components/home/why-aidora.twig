@@ -1,0 +1,56 @@
+<section class="why-section section-py">
+  <div class="container-aidora">
+    <h2 class="section-title" style="color:white;margin-bottom:3rem;">
+      {{ component.section_title ?? 'لماذا إيدورا؟' }}
+    </h2>
+
+    <div class="why-grid">
+
+      {% set default_cards = [
+        {
+          'icon': 'sicon-award',
+          'title': 'خبرة تتجاوز 15 عامًا',
+          'desc': 'نعرف السوق جيداً ونعرف احتياجاتك أكثر'
+        },
+        {
+          'icon': 'sicon-shield-check',
+          'title': 'منتجات أصلية مضمونة',
+          'desc': 'نتعامل مع وكلاء معتمدين فقط، بدون تقليد أو غش'
+        },
+        {
+          'icon': 'sicon-headset',
+          'title': 'خدمة ما بعد البيع',
+          'desc': 'فريق متخصص للصيانة والتركيب بعد الشراء مباشرة'
+        },
+        {
+          'icon': 'sicon-star',
+          'title': 'برنامج ولاء حقيقي',
+          'desc': 'نقاط تتراكم مع كل شراء وتتحول لخصومات حصرية'
+        },
+        {
+          'icon': 'sicon-message-circle',
+          'title': 'استشارة مجانية',
+          'desc': 'فريقنا يساعدك تختار المنتج المناسب لبيتك وميزانيتك'
+        },
+        {
+          'icon': 'sicon-credit-card',
+          'title': 'تقسيط مريح',
+          'desc': 'خيارات متعددة للدفع تناسب الجميع'
+        }
+      ] %}
+
+      {% set cards = (component.cards is defined and component.cards|length) ? component.cards : default_cards %}
+
+      {% for card in cards %}
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="{{ card.icon }}"></i>
+          </div>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.desc }}</p>
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+<section class="hero-slider" aria-label="البانر الرئيسي">
+
+  {# ── Default slide (if no custom slides configured) ── #}
+  {% if component.slides is not defined or component.slides|length == 0 %}
+    <div class="slide active">
+      <div class="container-aidora" style="position:relative;z-index:2;padding-top:4rem;padding-bottom:4rem;">
+        <div class="slide-content">
+          <span class="slide-eyebrow">
+            <i class="sicon-location"></i>
+            إيدورا — خميس مشيط
+          </span>
+          <h1>{{ theme.settings.get('hero_title', 'نساعدك تختار الصح') }}</h1>
+          <p>{{ theme.settings.get('hero_subtitle', 'أجهزة كهربائية وأثاث منزلي بخبرة تتجاوز 15 عامًا في خميس مشيط') }}</p>
+          <div class="slide-actions">
+            <a href="{{ store.url }}/products" class="btn btn-primary btn-lg">
+              <i class="sicon-bag"></i>
+              تسوق الآن
+            </a>
+            <a
+              href="https://wa.me/{{ theme.settings.get('whatsapp_number', '966500000000') }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-lg"
+              style="color:white;border-color:rgba(255,255,255,0.4);"
+            >
+              <i class="sicon-whatsapp"></i>
+              استشارة مجانية
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  {# ── Custom slides from twilight.json component ── #}
+  {% else %}
+    {% for slide in component.slides %}
+      <div class="slide {{ loop.first ? 'active' : '' }}">
+        {% if slide.image %}
+          <img
+            src="{{ slide.image }}"
+            alt="{{ slide.title }}"
+            class="slide-bg"
+            loading="{{ loop.first ? 'eager' : 'lazy' }}"
+          >
+        {% endif %}
+        <div class="container-aidora" style="position:relative;z-index:2;padding-top:4rem;padding-bottom:4rem;">
+          <div class="slide-content">
+            {% if slide.title %}
+              <h1>{{ slide.title }}</h1>
+            {% endif %}
+            {% if slide.subtitle %}
+              <p>{{ slide.subtitle }}</p>
+            {% endif %}
+            {% if slide.btn_label and slide.btn_url %}
+              <div class="slide-actions">
+                <a href="{{ slide.btn_url }}" class="btn btn-primary btn-lg">{{ slide.btn_label }}</a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+    {# Dots for multi-slide #}
+    {% if component.slides|length > 1 %}
+      <div class="slider-dots">
+        {% for slide in component.slides %}
+          <button
+            class="{{ loop.first ? 'active' : '' }}"
+            aria-label="الشريحة {{ loop.index }}"
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+
+</section>

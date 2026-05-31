@@ -1,0 +1,129 @@
+<footer class="aidora-footer" role="contentinfo">
+  <div class="container-aidora">
+
+    <div class="footer-grid">
+
+      {# ── Brand Column ── #}
+      <div class="footer-brand">
+        <div class="footer-logo">
+          {% if store.logo %}
+            <img src="{{ store.logo }}" alt="{{ store.name }}" style="height:36px;width:auto;filter:brightness(0) invert(1);margin-bottom:0.75rem;">
+          {% else %}
+            إي<span>دورا</span>
+          {% endif %}
+        </div>
+        <p>
+          معرض متخصص في الأجهزة الكهربائية والأثاث المنزلي بخميس مشيط.
+          نساعدك تختار الصح ونقف معك بعد الشراء.
+        </p>
+        <div class="footer-social">
+          {% if store.social.twitter %}
+            <a href="{{ store.social.twitter }}" target="_blank" rel="noopener" aria-label="تويتر">
+              <i class="sicon-twitter-x"></i>
+            </a>
+          {% endif %}
+          {% if store.social.snapchat %}
+            <a href="{{ store.social.snapchat }}" target="_blank" rel="noopener" aria-label="سناب شات">
+              <i class="sicon-snapchat"></i>
+            </a>
+          {% endif %}
+          {% if store.social.instagram %}
+            <a href="{{ store.social.instagram }}" target="_blank" rel="noopener" aria-label="إنستغرام">
+              <i class="sicon-instagram"></i>
+            </a>
+          {% endif %}
+          {% if store.social.whatsapp %}
+            <a href="{{ store.social.whatsapp }}" target="_blank" rel="noopener" aria-label="واتساب">
+              <i class="sicon-whatsapp"></i>
+            </a>
+          {% endif %}
+          {% if store.social.youtube %}
+            <a href="{{ store.social.youtube }}" target="_blank" rel="noopener" aria-label="يوتيوب">
+              <i class="sicon-youtube"></i>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      {# ── Quick Links ── #}
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="{{ store.url }}">الرئيسية</a></li>
+          <li><a href="{{ store.url }}/products">جميع المنتجات</a></li>
+          <li><a href="{{ store.url }}/offers">العروض</a></li>
+          <li><a href="{{ store.url }}/brands">الماركات</a></li>
+          <li><a href="{{ store.url }}/loyalty">برنامج الولاء</a></li>
+        </ul>
+      </div>
+
+      {# ── Customer Service ── #}
+      <div class="footer-col">
+        <h4>خدمة العملاء</h4>
+        <ul>
+          <li><a href="{{ store.url }}/customer/orders">طلباتي</a></li>
+          <li><a href="{{ store.url }}/customer/profile">حسابي</a></li>
+          <li><a href="{{ store.url }}/customer/wishlist">مفضلتي</a></li>
+          <li><a href="{{ store.url }}/page/returns">سياسة الإرجاع</a></li>
+          <li><a href="{{ store.url }}/page/warranty">سياسة الضمان</a></li>
+        </ul>
+      </div>
+
+      {# ── Contact ── #}
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul style="gap:0.75rem;">
+          <li style="display:flex;align-items:flex-start;gap:0.6rem;color:rgba(255,255,255,0.65);font-size:0.875rem;">
+            <i class="sicon-location" style="color:#00B4D8;flex-shrink:0;margin-top:3px;"></i>
+            <span>خميس مشيط — طريق الملك فهد</span>
+          </li>
+          {% if store.contacts.phone %}
+            <li style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.65);font-size:0.875rem;">
+              <i class="sicon-phone" style="color:#00B4D8;flex-shrink:0;"></i>
+              <a href="tel:{{ store.contacts.phone }}" style="color:rgba(255,255,255,0.65);">{{ store.contacts.phone }}</a>
+            </li>
+          {% endif %}
+          {% if store.contacts.whatsapp %}
+            <li style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.65);font-size:0.875rem;">
+              <i class="sicon-whatsapp" style="color:#25D366;flex-shrink:0;"></i>
+              <a href="https://wa.me/{{ store.contacts.whatsapp }}" target="_blank" style="color:rgba(255,255,255,0.65);">واتساب</a>
+            </li>
+          {% endif %}
+          {% if store.contacts.email %}
+            <li style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.65);font-size:0.875rem;">
+              <i class="sicon-envelope" style="color:#00B4D8;flex-shrink:0;"></i>
+              <a href="mailto:{{ store.contacts.email }}" style="color:rgba(255,255,255,0.65);">{{ store.contacts.email }}</a>
+            </li>
+          {% endif %}
+        </ul>
+
+        {# Tax Certificate #}
+        {% if store.settings.tax.number %}
+          <p style="margin-top:1.25rem;font-size:0.775rem;color:rgba(255,255,255,0.45);">
+            الرقم الضريبي: {{ store.settings.tax.number }}
+          </p>
+        {% endif %}
+      </div>
+
+    </div>{# end footer-grid #}
+
+    {# ── Footer Bottom ── #}
+    <div class="footer-bottom">
+      <p>{{ 'جميع الحقوق محفوظة © ' ~ 'now'|date('Y') ~ ' — إيدورا' }}</p>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="payment-icons">
+          <img src="{{ 'images/mada.svg'|cdn }}" alt="مدى" onerror="this.style.display='none'">
+          <img src="{{ 'images/visa.svg'|cdn }}" alt="Visa" onerror="this.style.display='none'">
+          <img src="{{ 'images/mastercard.svg'|cdn }}" alt="Mastercard" onerror="this.style.display='none'">
+          <img src="{{ 'images/apple-pay.svg'|cdn }}" alt="Apple Pay" onerror="this.style.display='none'">
+          <img src="{{ 'images/tabby.svg'|cdn }}" alt="Tabby" onerror="this.style.display='none'">
+        </div>
+        <div style="display:flex;gap:0.75rem;font-size:0.8rem;">
+          <a href="{{ store.url }}/page/privacy" style="color:rgba(255,255,255,0.45);">الخصوصية</a>
+          <a href="{{ store.url }}/page/terms" style="color:rgba(255,255,255,0.45);">الشروط</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</footer>

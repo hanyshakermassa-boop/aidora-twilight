@@ -1,0 +1,12 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;max-width:860px;">
+  <h1 style="margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--color-border);">
+    {{ page.title }}
+  </h1>
+  <div style="color:var(--color-text);line-height:1.9;font-size:0.975rem;">
+    {{ page.content|raw }}
+  </div>
+</div>
+{% endblock %}

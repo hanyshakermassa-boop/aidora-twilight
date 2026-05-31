@@ -1,0 +1,99 @@
+<header class="aidora-header" role="banner">
+  <div class="container-aidora">
+    <div class="header-inner">
+
+      {# ── Logo ── #}
+      <a href="{{ store.url }}" class="logo-wrap" aria-label="{{ store.name }}">
+        {% if store.logo %}
+          <img src="{{ store.logo }}" alt="{{ store.name }}" loading="eager">
+        {% else %}
+          <span class="logo-text">
+            إي<span>دورا</span>
+          </span>
+        {% endif %}
+      </a>
+
+      {# ── Desktop Nav ── #}
+      <nav class="header-nav" aria-label="التنقل الرئيسي">
+        {% for item in menus.header %}
+          <a
+            href="{{ item.url }}"
+            {% if item.active %}class="active"{% endif %}
+          >{{ item.name }}</a>
+        {% endfor %}
+      </nav>
+
+      {# ── Header Actions ── #}
+      <div class="header-actions">
+
+        {# Search #}
+        <button
+          class="action-btn"
+          onclick="document.querySelector('salla-search').toggle()"
+          aria-label="بحث"
+        >
+          <i class="sicon-search"></i>
+        </button>
+
+        {# Wishlist #}
+        <a href="{{ store.url }}/wishlist" class="action-btn" aria-label="المفضلة">
+          <i class="sicon-heart"></i>
+        </a>
+
+        {# Cart #}
+        <a href="{{ store.url }}/cart" class="action-btn" aria-label="السلة">
+          <i class="sicon-bag"></i>
+          <salla-cart-summary></salla-cart-summary>
+        </a>
+
+        {# Account #}
+        <a
+          href="{{ user.is_logged_in ? store.url ~ '/customer/profile' : '' }}"
+          class="action-btn"
+          {% if not user.is_logged_in %}
+            onclick="document.querySelector('salla-login-modal').open(); return false;"
+          {% endif %}
+          aria-label="حسابي"
+        >
+          <i class="sicon-user"></i>
+        </a>
+
+        {# WhatsApp CTA (desktop) #}
+        <a
+          class="btn btn-primary btn-sm hidden lg:inline-flex"
+          href="https://wa.me/{{ theme.settings.get('whatsapp_number', '966500000000') }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="sicon-whatsapp"></i>
+          استشارة مجانية
+        </a>
+
+        {# Mobile menu toggle #}
+        <button class="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+          <i class="sicon-menu"></i>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  {# ── Breadcrumbs (shown on inner pages) ── #}
+  {% if breadcrumbs|length > 1 %}
+    <div class="breadcrumbs-bar" style="background:rgba(255,255,255,0.06);border-top:1px solid rgba(255,255,255,0.08);">
+      <div class="container-aidora">
+        <nav aria-label="مسار التنقل" style="display:flex;align-items:center;gap:0.5rem;padding:0.6rem 0;font-size:0.8rem;color:rgba(255,255,255,0.6);">
+          {% for crumb in breadcrumbs %}
+            {% if loop.last %}
+              <span style="color:rgba(255,255,255,0.9);">{{ crumb.name }}</span>
+            {% else %}
+              <a href="{{ crumb.url }}" style="color:rgba(255,255,255,0.6);">{{ crumb.name }}</a>
+              <i class="sicon-arrow-right" style="font-size:0.65rem;opacity:0.4;"></i>
+            {% endif %}
+          {% endfor %}
+        </nav>
+      </div>
+    </div>
+  {% endif %}
+
+</header>

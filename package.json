@@ -1,0 +1,30 @@
+{
+  "name": "aidora-theme",
+  "version": "1.0.0",
+  "description": "ثيم إيدورا المخصص لسلة — أجهزة كهربائية وأثاث منزلي، خميس مشيط",
+  "private": true,
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode production",
+    "start": "webpack serve --mode development"
+  },
+  "dependencies": {
+    "@salla.sa/twilight-components": "latest",
+    "@salla.sa/twilight-tailwind-theme": "latest"
+  },
+  "devDependencies": {
+    "@salla.sa/twilight-webpack-plugin": "latest",
+    "autoprefixer": "^10.4.14",
+    "css-loader": "^6.8.1",
+    "css-minimizer-webpack-plugin": "^5.0.1",
+    "mini-css-extract-plugin": "^2.7.6",
+    "postcss": "^8.4.24",
+    "postcss-loader": "^7.3.3",
+    "sass": "^1.63.6",
+    "sass-loader": "^13.3.2",
+    "tailwindcss": "^3.3.2",
+    "webpack": "^5.88.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
+}

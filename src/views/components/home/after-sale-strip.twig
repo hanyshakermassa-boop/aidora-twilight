@@ -1,0 +1,20 @@
+<section class="after-sale-strip">
+  <div class="container-aidora">
+    <h2>{{ component.title ?? 'نقف معك بعد الشراء' }}</h2>
+    <p>{{ component.desc ?? 'ضمان، صيانة، وتركيب — كلها بخطوة واحدة' }}</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a
+        href="https://wa.me/{{ theme.settings.get('whatsapp_number', '966500000000') }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-navy btn-lg"
+      >
+        <i class="sicon-whatsapp"></i>
+        {{ component.btn_label ?? 'تواصل معنا' }}
+      </a>
+      <a href="{{ store.url }}/page/after-sale" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.3);">
+        اعرف أكثر
+      </a>
+    </div>
+  </div>
+</section>

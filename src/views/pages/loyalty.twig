@@ -1,0 +1,93 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;">
+
+  <div class="loyalty-page">
+
+    {# ── Hero ── #}
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="badge badge-teal" style="margin-bottom:1rem;font-size:0.9rem;padding:0.5rem 1.25rem;">
+        <i class="sicon-star-filled"></i>
+        برنامج الولاء
+      </span>
+      <h1 style="margin-bottom:0.75rem;">نقاطك تساوي مدخراتك</h1>
+      <p style="color:var(--color-muted);max-width:480px;margin:0 auto;">
+        اكسب نقاط مع كل عملية شراء وحوّلها لخصومات حصرية على منتجاتك المفضلة
+      </p>
+    </div>
+
+    {% if user.is_logged_in %}
+
+      {# ── Points Card ── #}
+      <div class="points-card">
+        <div class="points-value">
+          <salla-user-loyalty-points></salla-user-loyalty-points>
+        </div>
+        <p class="points-label">نقطة في رصيدك</p>
+      </div>
+
+      {# ── Loyalty Component ── #}
+      <salla-loyalty></salla-loyalty>
+
+    {% else %}
+
+      {# ── Not Logged In ── #}
+      <div class="empty-state">
+        <div class="es-icon">
+          <i class="sicon-star"></i>
+        </div>
+        <h3>سجّل دخولك لعرض نقاطك</h3>
+        <p>انضم لبرنامج الولاء واكسب نقاطك الأولى مع أول عملية شراء</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a
+            href="#"
+            onclick="document.querySelector('salla-login-modal').open(); return false;"
+            class="btn btn-primary btn-lg"
+          >
+            <i class="sicon-user"></i>
+            تسجيل الدخول
+          </a>
+          <a href="{{ store.url }}/products" class="btn btn-outline btn-lg">
+            تسوق وأكسب نقاطك
+          </a>
+        </div>
+      </div>
+
+    {% endif %}
+
+    {# ── How It Works ── #}
+    <div style="margin-top:4rem;">
+      <h2 class="section-title">كيف يعمل البرنامج؟</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;margin-top:1.5rem;">
+
+        <div class="aidora-card" style="padding:1.75rem;text-align:center;">
+          <div style="width:56px;height:56px;background:rgba(0,180,216,0.1);border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.75rem;color:var(--color-secondary);margin:0 auto 1rem;">
+            <i class="sicon-bag"></i>
+          </div>
+          <h4 style="margin-bottom:0.5rem;">اشتري</h4>
+          <p style="font-size:0.875rem;color:var(--color-muted);">تسوق من إيدورا واكسب نقطة مقابل كل ريال</p>
+        </div>
+
+        <div class="aidora-card" style="padding:1.75rem;text-align:center;">
+          <div style="width:56px;height:56px;background:rgba(0,180,216,0.1);border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.75rem;color:var(--color-secondary);margin:0 auto 1rem;">
+            <i class="sicon-star"></i>
+          </div>
+          <h4 style="margin-bottom:0.5rem;">اكسب</h4>
+          <p style="font-size:0.875rem;color:var(--color-muted);">تتراكم نقاطك تلقائياً مع كل عملية شراء ناجحة</p>
+        </div>
+
+        <div class="aidora-card" style="padding:1.75rem;text-align:center;">
+          <div style="width:56px;height:56px;background:rgba(0,180,216,0.1);border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:1.75rem;color:var(--color-secondary);margin:0 auto 1rem;">
+            <i class="sicon-gift"></i>
+          </div>
+          <h4 style="margin-bottom:0.5rem;">استبدل</h4>
+          <p style="font-size:0.875rem;color:var(--color-muted);">استبدل ١٠٠ نقطة بخصم ١٠ ريال على مشترياتك القادمة</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

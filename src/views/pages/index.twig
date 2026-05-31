@@ -1,0 +1,124 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+
+  {# ── Hero Slider ── #}
+  {% component 'home.hero-slider' %}
+
+  {# ── Features Strip ── #}
+  {% include 'components/home/features-strip.twig' %}
+
+  {# ── Categories ── #}
+  {% if theme_feature_categories is defined %}
+    <section class="categories-section section-py">
+      <div class="container-aidora">
+        <h2 class="section-title">تسوق حسب الفئة</h2>
+        <salla-categories-list></salla-categories-list>
+      </div>
+    </section>
+  {% else %}
+    <section class="categories-section section-py">
+      <div class="container-aidora">
+        <h2 class="section-title">تسوق حسب الفئة</h2>
+        {% include 'components/home/categories-grid.twig' %}
+      </div>
+    </section>
+  {% endif %}
+
+  {# ── Featured Products ── #}
+  <section class="products-section section-py" style="background:var(--color-white);">
+    <div class="container-aidora">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;">
+        <h2 class="section-title" style="margin-bottom:0;">منتجات مميزة</h2>
+        <a href="{{ store.url }}/products" class="btn btn-outline btn-sm">عرض الكل</a>
+      </div>
+      <salla-products-list source="featured" per-page="8"></salla-products-list>
+    </div>
+  </section>
+
+  {# ── After Sale Strip ── #}
+  {% if theme.settings.get('show_after_sale_banner', true) %}
+    {% component 'home.after-sale-strip' %}
+  {% endif %}
+
+  {# ── Latest Products ── #}
+  <section class="products-section section-py">
+    <div class="container-aidora">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;">
+        <h2 class="section-title" style="margin-bottom:0;">أحدث الوصول</h2>
+        <a href="{{ store.url }}/products?sort=newest" class="btn btn-outline btn-sm">عرض الكل</a>
+      </div>
+      <salla-products-list source="latest" per-page="8"></salla-products-list>
+    </div>
+  </section>
+
+  {# ── Why Aidora ── #}
+  {% component 'home.why-aidora' %}
+
+  {# ── Loyalty Section ── #}
+  {% if theme.settings.get('show_loyalty_section', true) %}
+    <section class="loyalty-section section-py">
+      <div class="container-aidora">
+        <div class="loyalty-card">
+          <div class="loyalty-content">
+            <span class="loyalty-eyebrow">
+              <i class="sicon-star-filled"></i>
+              برنامج الولاء
+            </span>
+            <h2>اكسب نقاط مع كل شراء</h2>
+            <p>
+              انضم لأكثر من ١٠٠٠ عميل يستفيدون من نقاط الولاء وحوّلها لخصومات حصرية على أجهزتك المفضلة.
+            </p>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              {% if user.is_logged_in %}
+                <a href="{{ store.url }}/loyalty" class="btn btn-primary">
+                  <i class="sicon-star"></i>
+                  نقاطي الحالية
+                </a>
+              {% else %}
+                <a
+                  href="#"
+                  onclick="document.querySelector('salla-login-modal').open(); return false;"
+                  class="btn btn-primary"
+                >
+                  <i class="sicon-star"></i>
+                  انضم الآن
+                </a>
+              {% endif %}
+              <a href="{{ store.url }}/loyalty" class="btn btn-outline" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.25);">
+                اعرف أكثر
+              </a>
+            </div>
+          </div>
+          <div class="loyalty-perks">
+            <div class="perk-item">
+              <i class="sicon-check-circle"></i>
+              <span>نقطة مقابل كل ريال تنفقه</span>
+            </div>
+            <div class="perk-item">
+              <i class="sicon-check-circle"></i>
+              <span>عروض حصرية للأعضاء</span>
+            </div>
+            <div class="perk-item">
+              <i class="sicon-check-circle"></i>
+              <span>أولوية في الخدمة والصيانة</span>
+            </div>
+            <div class="perk-item">
+              <i class="sicon-check-circle"></i>
+              <span>هدايا في المناسبات الخاصة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {# ── Brands ── #}
+  <section class="section-py" style="background:var(--color-white);">
+    <div class="container-aidora">
+      <h2 class="section-title">الماركات المعتمدة</h2>
+      <salla-brands-list></salla-brands-list>
+    </div>
+  </section>
+
+{% endblock %}

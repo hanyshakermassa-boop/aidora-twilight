@@ -1,0 +1,23 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;">
+
+  {# Brand Header #}
+  {% if brand.logo %}
+    <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;background:white;padding:1.5rem;border-radius:1rem;box-shadow:var(--shadow-card);">
+      <img src="{{ brand.logo }}" alt="{{ brand.name }}" style="height:56px;width:auto;object-fit:contain;">
+      <div>
+        <h1 style="margin-bottom:0.25rem;">{{ brand.name }}</h1>
+        {% if brand.description %}
+          <p style="color:var(--color-muted);font-size:0.875rem;margin:0;">{{ brand.description }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <h1 style="margin-bottom:2rem;">{{ brand.name }}</h1>
+  {% endif %}
+
+  <salla-products-list brand-id="{{ brand.id }}" per-page="12"></salla-products-list>
+</div>
+{% endblock %}

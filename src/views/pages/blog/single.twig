@@ -1,0 +1,42 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;max-width:860px;">
+
+  {# Meta #}
+  <div style="margin-bottom:1.5rem;">
+    <span class="badge badge-teal" style="margin-bottom:0.75rem;display:inline-flex;">
+      {{ post.category ?? 'مقال' }}
+    </span>
+    <h1 style="margin-bottom:0.75rem;">{{ post.title }}</h1>
+    <div style="display:flex;align-items:center;gap:1rem;color:var(--color-muted);font-size:0.825rem;">
+      <span><i class="sicon-calendar"></i> {{ post.date|date('d/m/Y') }}</span>
+      {% if post.author %}
+        <span><i class="sicon-user"></i> {{ post.author }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Cover Image #}
+  {% if post.image %}
+    <img
+      src="{{ post.image }}"
+      alt="{{ post.title }}"
+      style="width:100%;border-radius:1rem;margin-bottom:2rem;max-height:400px;object-fit:cover;"
+      loading="lazy"
+    >
+  {% endif %}
+
+  {# Content #}
+  <div style="color:var(--color-text);line-height:1.9;font-size:0.975rem;">
+    {{ post.content|raw }}
+  </div>
+
+  {# Share #}
+  <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--color-border);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+    <span style="font-weight:600;color:var(--color-primary);">شارك المقال:</span>
+    <salla-share url="{{ post.url }}" title="{{ post.title }}"></salla-share>
+  </div>
+
+</div>
+{% endblock %}

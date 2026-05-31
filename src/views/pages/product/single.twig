@@ -1,0 +1,198 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;">
+  <div class="product-single" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+
+    {# ── Product Gallery ── #}
+    <div class="product-gallery">
+      <salla-media-gallery product-id="{{ product.id }}"></salla-media-gallery>
+    </div>
+
+    {# ── Product Info ── #}
+    <div class="product-info">
+
+      {# Brand & Category #}
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+        {% if product.brand %}
+          <span class="badge badge-teal">{{ product.brand.name }}</span>
+        {% endif %}
+        {% if product.categories|length %}
+          <span class="pi-brand">{{ product.categories[0].name }}</span>
+        {% endif %}
+      </div>
+
+      {# Product Name #}
+      <h1 class="pi-name">{{ product.name }}</h1>
+
+      {# SKU #}
+      {% if product.sku %}
+        <p class="pi-sku">رقم المنتج: {{ product.sku }}</p>
+      {% endif %}
+
+      {# Rating #}
+      {% if store.settings.rating_enabled and product.rating %}
+        <div class="pc-rating" style="margin-bottom:1rem;">
+          <span class="stars">
+            {% for i in 1..5 %}
+              <i class="{{ i <= product.rating.stars ? 'sicon-star-filled' : 'sicon-star' }}"></i>
+            {% endfor %}
+          </span>
+          <span>({{ product.rating.count }} تقييم)</span>
+        </div>
+      {% endif %}
+
+      {# Price Box #}
+      <div class="pi-price-box">
+        <div style="display:flex;align-items:baseline;gap:0.75rem;">
+          <span class="pi-price">{{ product.price }} {{ 'ر.س' }}</span>
+          {% if product.sale_price and product.regular_price > product.sale_price %}
+            <span class="pi-old-price">{{ product.regular_price }} ر.س</span>
+            <span class="pi-discount-badge">
+              {{ ((1 - product.sale_price / product.regular_price) * 100)|round }}% خصم
+            </span>
+          {% endif %}
+        </div>
+        {% if store.settings.tax.taxable_prices_enabled %}
+          <p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.35rem;">شامل ضريبة القيمة المضافة</p>
+        {% endif %}
+      </div>
+
+      {# Actions #}
+      <salla-add-product-button product-id="{{ product.id }}" quantity="1" style="display:block;margin-bottom:1rem;">
+        <div class="pi-actions">
+          {% if product.is_available %}
+            <div class="pi-qty-row">
+              <label>الكمية:</label>
+              <salla-quantity-input product-id="{{ product.id }}"></salla-quantity-input>
+            </div>
+            <div class="pi-btn-row">
+              <button type="submit" class="btn btn-primary btn-lg" style="flex:1;justify-content:center;">
+                <i class="sicon-bag"></i>
+                أضف للسلة
+              </button>
+              <a
+                href="https://wa.me/{{ theme.settings.get('whatsapp_number', '966500000000') }}?text={{ ('أريد الاستفسار عن: ' ~ product.name)|url_encode }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-lg"
+                style="justify-content:center;"
+              >
+                <i class="sicon-whatsapp"></i>
+                استفسر عبر واتساب
+              </a>
+            </div>
+          {% else %}
+            <div class="pi-btn-row">
+              <button disabled class="btn btn-navy btn-lg" style="flex:1;justify-content:center;opacity:0.5;cursor:not-allowed;">
+                نفد المخزون
+              </button>
+              <salla-notify-availability product-id="{{ product.id }}">
+                <button type="submit" class="btn btn-outline btn-lg" style="justify-content:center;">
+                  <i class="sicon-bell"></i>
+                  أخبرني عند التوفر
+                </button>
+              </salla-notify-availability>
+            </div>
+          {% endif %}
+        </div>
+      </salla-add-product-button>
+
+      {# Wishlist & Share #}
+      <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+        <salla-button-wishlist product-id="{{ product.id }}" class="btn btn-outline btn-sm">
+          <i class="sicon-heart"></i> أضف للمفضلة
+        </salla-button-wishlist>
+        <salla-share url="{{ product.url }}" title="{{ product.name }}" class="btn btn-outline btn-sm">
+          <i class="sicon-share"></i> مشاركة
+        </salla-share>
+      </div>
+
+      {# Warranty Box #}
+      <div class="pi-warranty">
+        <i class="sicon-shield-check"></i>
+        <div>
+          <p class="pw-text" style="font-weight:700;">ضمان أصلي من الشركة</p>
+          <p style="font-size:0.8rem;color:var(--color-muted);margin:0;">
+            جميع منتجاتنا أصلية ١٠٠٪ مع ضمان معتمد
+          </p>
+        </div>
+      </div>
+
+      {# Features List #}
+      <div class="pi-features">
+        <div class="pf-item">
+          <i class="sicon-truck"></i>
+          توصيل لجميع أنحاء منطقة عسير والمناطق المجاورة
+        </div>
+        <div class="pf-item">
+          <i class="sicon-tool"></i>
+          خدمة التركيب الاحترافي متاحة عند الطلب
+        </div>
+        <div class="pf-item">
+          <i class="sicon-credit-card"></i>
+          دفع بالتقسيط عبر Tabby وSplit
+        </div>
+        <div class="pf-item">
+          <i class="sicon-refresh"></i>
+          سياسة إرجاع ١٤ يوم من تاريخ الشراء
+        </div>
+      </div>
+
+    </div>{# end product-info #}
+
+  </div>{# end grid #}
+
+  {# ── Product Tabs ── #}
+  <div style="margin-top:3rem;">
+    <div class="pi-tabs">
+      <button class="tab-btn active" data-tab="tab-desc">الوصف</button>
+      <button class="tab-btn" data-tab="tab-specs">المواصفات</button>
+      {% if store.settings.rating_enabled %}
+        <button class="tab-btn" data-tab="tab-reviews">التقييمات</button>
+      {% endif %}
+    </div>
+
+    <div id="tab-desc" class="tab-panel">
+      {% if product.description %}
+        <div style="color:var(--color-text);line-height:1.8;font-size:0.95rem;">
+          {{ product.description|raw }}
+        </div>
+      {% else %}
+        <p style="color:var(--color-muted);">لا يوجد وصف متاح لهذا المنتج.</p>
+      {% endif %}
+    </div>
+
+    <div id="tab-specs" class="tab-panel hidden">
+      {% if product.specs is defined and product.specs|length %}
+        <table style="width:100%;border-collapse:collapse;">
+          {% for spec in product.specs %}
+            <tr style="border-bottom:1px solid var(--color-border);">
+              <td style="padding:0.75rem;font-weight:600;color:var(--color-primary);width:40%;background:rgba(13,33,55,0.03);">{{ spec.name }}</td>
+              <td style="padding:0.75rem;color:var(--color-text);">{{ spec.value }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p style="color:var(--color-muted);">المواصفات غير متاحة.</p>
+      {% endif %}
+    </div>
+
+    {% if store.settings.rating_enabled %}
+      <div id="tab-reviews" class="tab-panel hidden">
+        <salla-rating-stars product-id="{{ product.id }}"></salla-rating-stars>
+        <salla-reviews product-id="{{ product.id }}"></salla-reviews>
+      </div>
+    {% endif %}
+  </div>
+
+  {# ── Related Products ── #}
+  {% if product.related_products is defined and product.related_products|length %}
+    <div style="margin-top:4rem;">
+      <h2 class="section-title">منتجات قد تعجبك</h2>
+      <salla-products-list source="related" product-id="{{ product.id }}" per-page="4"></salla-products-list>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

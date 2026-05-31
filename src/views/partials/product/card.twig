@@ -1,0 +1,80 @@
+{#
+  Partial: Product Card
+  Variables: product (object)
+#}
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+
+  <div class="pc-image-wrap">
+    <a href="{{ product.url }}" itemprop="url" aria-label="{{ product.name }}">
+      <img
+        src="{{ product.main_image ?? theme.settings.get('placeholder') }}"
+        alt="{{ product.name }}"
+        itemprop="image"
+        loading="lazy"
+      >
+    </a>
+
+    <div class="pc-badges">
+      {% if product.sale_price and product.regular_price > product.sale_price %}
+        <span class="badge badge-navy">
+          {{ ((1 - product.sale_price / product.regular_price) * 100)|round }}% خصم
+        </span>
+      {% endif %}
+      {% if not product.is_available %}
+        <span class="badge" style="background:rgba(239,68,68,0.1);color:#dc2626;">نفد</span>
+      {% endif %}
+    </div>
+
+    <button class="pc-wishlist" data-product-id="{{ product.id }}" aria-label="أضف للمفضلة">
+      <i class="sicon-heart"></i>
+    </button>
+  </div>
+
+  <div class="pc-body">
+    {% if product.brand %}
+      <span class="pc-brand" itemprop="brand">{{ product.brand.name }}</span>
+    {% endif %}
+    <a href="{{ product.url }}" class="pc-name" itemprop="name">{{ product.name }}</a>
+
+    {% if store.settings.rating_enabled and product.rating %}
+      <div class="pc-rating">
+        <span class="stars">
+          {% for i in 1..5 %}
+            <i class="{{ i <= product.rating.stars|round ? 'sicon-star-filled' : 'sicon-star' }}"></i>
+          {% endfor %}
+        </span>
+        <span>({{ product.rating.count }})</span>
+      </div>
+    {% endif %}
+
+    <div class="pc-price-row" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+      <span class="pc-price" itemprop="price">{{ product.price }} ر.س</span>
+      {% if product.regular_price and product.regular_price != product.price %}
+        <span class="pc-old-price">{{ product.regular_price }} ر.س</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="pc-footer">
+    {% if product.is_available %}
+      <salla-add-product-button product-id="{{ product.id }}" quantity="1">
+        <button type="submit" class="pc-add-btn">
+          <i class="sicon-bag"></i>
+          أضف للسلة
+        </button>
+      </salla-add-product-button>
+    {% else %}
+      <button class="pc-add-btn" disabled style="opacity:0.5;cursor:not-allowed;">نفد المخزون</button>
+    {% endif %}
+    <a
+      href="https://wa.me/{{ theme.settings.get('whatsapp_number', '966500000000') }}?text={{ ('أريد الاستفسار عن: ' ~ product.name)|url_encode }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="pc-whatsapp-btn"
+      aria-label="استفسر عبر واتساب"
+    >
+      <i class="sicon-whatsapp"></i>
+    </a>
+  </div>
+
+</article>

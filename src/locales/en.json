@@ -1,0 +1,45 @@
+{
+  "general": {
+    "store_name": "Aidora",
+    "loading": "Loading...",
+    "show_more": "Show more",
+    "show_less": "Show less",
+    "back": "Back",
+    "close": "Close",
+    "save": "Save",
+    "search_placeholder": "Search products...",
+    "all_categories": "All Categories",
+    "view_all": "View All",
+    "sar": "SAR"
+  },
+  "header": {
+    "home": "Home",
+    "products": "Products",
+    "offers": "Offers",
+    "brands": "Brands",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "product": {
+    "add_to_cart": "Add to Cart",
+    "buy_now": "Buy Now",
+    "ask_whatsapp": "Ask on WhatsApp",
+    "out_of_stock": "Out of Stock",
+    "warranty": "Warranty",
+    "warranty_text": "Official manufacturer warranty",
+    "quantity": "Quantity",
+    "description_tab": "Description",
+    "specs_tab": "Specifications",
+    "reviews_tab": "Reviews",
+    "related_title": "You might also like"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "checkout": "Checkout",
+    "total": "Total"
+  },
+  "footer": {
+    "copyright": "All rights reserved © Aidora"
+  }
+}

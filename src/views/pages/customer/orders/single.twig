@@ -1,0 +1,35 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;">
+
+  <div style="margin-bottom:1.5rem;">
+    <a href="{{ store.url }}/customer/orders" style="color:var(--color-muted);font-size:0.875rem;display:inline-flex;align-items:center;gap:0.4rem;">
+      <i class="sicon-arrow-right"></i>
+      العودة لقائمة الطلبات
+    </a>
+  </div>
+
+  <div style="background:white;border-radius:var(--radius-card);padding:2rem;box-shadow:var(--shadow-card);">
+    <salla-order-details order-id="{{ order.id }}"></salla-order-details>
+  </div>
+
+  {# WhatsApp follow-up #}
+  <div style="margin-top:2rem;background:rgba(0,180,216,0.06);border:1px solid rgba(0,180,216,0.2);border-radius:1rem;padding:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <div>
+      <h4 style="margin-bottom:0.25rem;">هل لديك سؤال عن طلبك؟</h4>
+      <p style="color:var(--color-muted);font-size:0.875rem;margin:0;">فريقنا جاهز يساعدك في أي وقت</p>
+    </div>
+    <a
+      href="https://wa.me/{{ theme.settings.get('whatsapp_number', '966500000000') }}?text={{ ('استفسار عن الطلب رقم: ' ~ order.id)|url_encode }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-whatsapp"
+    >
+      <i class="sicon-whatsapp"></i>
+      تواصل معنا
+    </a>
+  </div>
+
+</div>
+{% endblock %}

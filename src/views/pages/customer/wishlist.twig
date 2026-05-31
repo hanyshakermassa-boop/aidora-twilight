@@ -1,0 +1,31 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+<div class="container-aidora" style="padding-top:2rem;padding-bottom:4rem;">
+  <div class="customer-layout">
+    <aside>
+      <div class="customer-sidebar">
+        <div class="sidebar-header">
+          <div class="avatar"><i class="sicon-user"></i></div>
+          <h4>{{ user.name ?? 'عزيزي العميل' }}</h4>
+          <p>{{ user.email ?? user.mobile ?? '' }}</p>
+        </div>
+        <nav>
+          <a href="{{ store.url }}/customer/profile"><i class="sicon-user"></i> الملف الشخصي</a>
+          <a href="{{ store.url }}/customer/orders"><i class="sicon-box"></i> طلباتي</a>
+          <a href="{{ store.url }}/customer/wishlist" class="active"><i class="sicon-heart"></i> مفضلتي</a>
+          <a href="{{ store.url }}/loyalty"><i class="sicon-star"></i> نقاطي</a>
+          <a href="{{ store.url }}/customer/notifications"><i class="sicon-bell"></i> الإشعارات</a>
+          <a href="{{ store.url }}/logout" style="color:#ef4444;"><i class="sicon-logout"></i> تسجيل الخروج</a>
+        </nav>
+      </div>
+    </aside>
+    <div>
+      <div style="background:white;border-radius:var(--radius-card);padding:2rem;box-shadow:var(--shadow-card);">
+        <h2 style="margin-bottom:1.75rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border);">مفضلتي</h2>
+        <salla-wishlist></salla-wishlist>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

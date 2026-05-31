@@ -1,0 +1,257 @@
+{
+  "version": "1.0.0",
+  "theme_name": "Aidora",
+  "repo_url": "https://github.com/AidoraStore/aidora-theme",
+  "support_url": "https://wa.me/966500000000",
+
+  "settings": [
+    {
+      "id": "primary_color",
+      "type": "string",
+      "format": "color",
+      "label": "اللون الأساسي",
+      "value": "#0D2137"
+    },
+    {
+      "id": "secondary_color",
+      "type": "string",
+      "format": "color",
+      "label": "اللون الثانوي (التركواز)",
+      "value": "#00B4D8"
+    },
+    {
+      "id": "whatsapp_number",
+      "type": "string",
+      "format": "text",
+      "label": "رقم الواتساب للاستشارة",
+      "value": "966500000000"
+    },
+    {
+      "id": "header_is_sticky",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تثبيت الهيدر عند التمرير",
+      "selected": true
+    },
+    {
+      "id": "topnav_is_dark",
+      "type": "boolean",
+      "format": "switch",
+      "label": "الشريط العلوي داكن",
+      "selected": true
+    },
+    {
+      "id": "footer_is_dark",
+      "type": "boolean",
+      "format": "switch",
+      "label": "الفوتر داكن",
+      "selected": true
+    },
+    {
+      "id": "show_loyalty_section",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار قسم الولاء في الهوم",
+      "selected": true
+    },
+    {
+      "id": "show_whatsapp_float",
+      "type": "boolean",
+      "format": "switch",
+      "label": "زر الواتساب العائم",
+      "selected": true
+    },
+    {
+      "id": "hero_title",
+      "type": "string",
+      "format": "text",
+      "label": "عنوان البانر الرئيسي",
+      "value": "نساعدك تختار الصح"
+    },
+    {
+      "id": "hero_subtitle",
+      "type": "string",
+      "format": "text",
+      "label": "وصف البانر الرئيسي",
+      "value": "أجهزة كهربائية وأثاث منزلي بخبرة تتجاوز 15 عامًا في خميس مشيط"
+    },
+    {
+      "id": "show_after_sale_banner",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار بانر ما بعد البيع",
+      "selected": true
+    },
+    {
+      "id": "placeholder",
+      "type": "string",
+      "format": "hidden",
+      "value": "images/placeholder.png"
+    },
+    {
+      "id": "enable_add_product_toast",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إشعار الإضافة للسلة",
+      "selected": true
+    },
+    {
+      "id": "sticky_add_to_cart",
+      "type": "boolean",
+      "format": "switch",
+      "label": "زر الشراء الثابت في صفحة المنتج",
+      "selected": true
+    },
+    {
+      "id": "imageZoom",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تكبير صورة المنتج عند التحويم",
+      "selected": true
+    },
+    {
+      "id": "enable_more_menu",
+      "type": "boolean",
+      "format": "switch",
+      "label": "قائمة المزيد",
+      "selected": false
+    }
+  ],
+
+  "features": [
+    "component-featured-products",
+    "component-latest-products",
+    "component-categories",
+    "component-brands",
+    "component-testimonials",
+    "component-fixed-banner",
+    "component-loyalty",
+    "filters",
+    "fonts"
+  ],
+
+  "components": [
+    {
+      "name": "hero-slider",
+      "title": "البانر الرئيسي (سلايدر)",
+      "icon": "sicon-image-carousel",
+      "path": "home.hero-slider",
+      "fields": [
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "label": "الشرائح",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5,
+          "fields": [
+            {
+              "id": "image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة"
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان"
+            },
+            {
+              "id": "subtitle",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف"
+            },
+            {
+              "id": "btn_label",
+              "type": "string",
+              "format": "text",
+              "label": "نص الزر"
+            },
+            {
+              "id": "btn_url",
+              "type": "string",
+              "format": "text",
+              "label": "رابط الزر"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "why-aidora",
+      "title": "لماذا إيدورا؟",
+      "icon": "sicon-info-circle",
+      "path": "home.why-aidora",
+      "fields": [
+        {
+          "id": "section_title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "value": "لماذا إيدورا؟"
+        },
+        {
+          "id": "cards",
+          "type": "collection",
+          "format": "collection",
+          "label": "البطاقات",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 6,
+          "fields": [
+            {
+              "id": "icon",
+              "type": "string",
+              "format": "text",
+              "label": "الأيقونة (sicon-...)"
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان"
+            },
+            {
+              "id": "desc",
+              "type": "string",
+              "format": "textarea",
+              "label": "الوصف"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-sale-strip",
+      "title": "شريط ما بعد البيع",
+      "icon": "sicon-star",
+      "path": "home.after-sale-strip",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "value": "نقف معك بعد الشراء"
+        },
+        {
+          "id": "desc",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف",
+          "value": "ضمان، صيانة، وتركيب — كلها بخطوة واحدة"
+        },
+        {
+          "id": "btn_label",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "value": "تواصل معنا"
+        }
+      ]
+    }
+  ]
+}
