@@ -4,3 +4,4 @@ public/dist/
 *.log
 .env
 .env.local
+twilight.full.json.bak
